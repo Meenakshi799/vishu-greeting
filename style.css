@@ -1,0 +1,147 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000; /* Dark contrast */
+}
+
+/* Master container for perspective */
+.door-scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    perspective: 2000px; /* Stronger perspective for 3D feel */
+}
+
+.door-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    transition: visibility 0s 1.5s; /* Hide container after doors open */
+}
+
+/* The Doors common styling */
+.door {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    /* Use your image here */
+    background-image: url('vishu-doors.jpg');
+    background-size: cover; /* Important: ensures image fits the full height */
+    background-repeat: no-repeat;
+    transition: transform 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+}
+
+/* --- The Left Door --- */
+.left-door {
+    width: 50vw; /* Takes left half of screen */
+    left: 0;
+    transform-origin: left center;
+    
+    /* Center the image within this half-width */
+    background-position: center; 
+    
+    /* Use a linear-gradient mask to make it look shimmering golden */
+    -webkit-mask-image: linear-gradient(75deg, rgba(255, 215, 0, 0.1) 30%, rgba(255, 215, 0, 0.8) 50%, rgba(255, 215, 0, 0.1) 70%);
+    -webkit-mask-size: 200% 100%;
+    animation: shimmer 4s infinite linear;
+}
+
+/* --- The Right Door --- */
+.right-door {
+    width: 50vw; /* Takes right half of screen */
+    right: 0;
+    transform-origin: right center;
+    background-position: center;
+    -webkit-mask-image: linear-gradient(75deg, rgba(255, 215, 0, 0.1) 30%, rgba(255, 215, 0, 0.8) 50%, rgba(255, 215, 0, 0.1) 70%);
+    -webkit-mask-size: 200% 100%;
+    animation: shimmer 4s 2s infinite linear; /* Delayed start for alternate look */
+}
+
+/* --- Hiding the Latch/Lock --- */
+/* We place an empty 'cover' on the right door where the latch meets. */
+.right-door::after {
+    content: '';
+    position: absolute;
+    top: 40%; /* Approx position of the latch */
+    left: -2px; /* Slight overlap */
+    width: 25px; /* Cover width */
+    height: 20%;
+    background-image: inherit; /* Copy the right door texture */
+    background-position: center; /* Same as right door */
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Shimmer Animation for Divine Touch */
+@keyframes shimmer {
+    0% { -webkit-mask-position: 200% 0; }
+    100% { -webkit-mask-position: -200% 0; }
+}
+
+/* Trigger opening */
+.open .left-door {
+    transform: rotateY(-130deg);
+}
+
+.open .right-door {
+    transform: rotateY(130deg);
+}
+
+.open .door-container {
+    visibility: hidden;
+}
+
+/* --- Content Behind the Door --- */
+.video-content {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Your background behind the portrait video */
+.divine-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url('vishu-festive-bg.jpg') no-repeat center center;
+    background-size: cover;
+    filter: blur(5px) brightness(0.7); /* Divine, soft focus look */
+}
+
+/* Video Frame (Portrait) */
+.video-wrapper {
+    height: 85vh; /* Almost full height */
+    aspect-ratio: 9 / 16;
+    border: 8px double #ffd700; /* Rich gold border */
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.6);
+    background-color: #000;
+    z-index: 2;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+#vishuVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Use cover if video is exactly 9:16, use contain if not */
+}
+
+.instruction {
+    color: #ffd700;
+    font-family: 'Georgia', serif;
+    font-size: 1.2rem;
+    position: absolute;
+    bottom: 20px;
+    z-index: 3;
+    text-shadow: 2px 2px 4px #000;
+}
